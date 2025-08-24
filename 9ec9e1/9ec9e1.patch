@@ -1,0 +1,84 @@
+diff --git a/api_interaction.py b/api_interaction.py
+new file mode 100644
+index 0000000..78a04ad
+--- /dev/null
++++ b/api_interaction.py
+@@ -0,0 +1,16 @@
++import requests
++
++API_URL = "https://us1.locationiq.com/v1/search.php"
++
++# Your unique private_token should replace the value of the private_token variable.
++# To know how to obtain a unique private_token please refer to the README file for this script.
++PRIVATE_TOKEN = "Your_private_token"
++
++def get_geocode_data(address):
++    data = {
++        'key': PRIVATE_TOKEN,
++        'q': address,
++        'format': 'json'
++    }
++    response = requests.get(API_URL, params=data)
++    return response.json()
+diff --git a/geocoding b/geocoding
+new file mode 100644
+index 0000000..e69de29
+diff --git a/input_handler.py b/input_handler.py
+new file mode 100644
+index 0000000..834cc63
+--- /dev/null
++++ b/input_handler.py
+@@ -0,0 +1,2 @@
++def get_address_input():
++    return input("Input the address: ")
+diff --git a/main.py b/main.py
+new file mode 100644
+index 0000000..ae95e56
+--- /dev/null
++++ b/main.py
+@@ -0,0 +1,15 @@
++from input_handler import get_address_input
++from api_interaction import get_geocode_data
++from output_handler import display_coordinates
++
++
++def main():
++    address = get_address_input()
++    geocode_data = get_geocode_data(address)
++    latitude = geocode_data[0]['lat']
++    longitude = geocode_data[0]['lon']
++    display_coordinates(latitude, longitude)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/output_handler.py b/output_handler.py
+new file mode 100644
+index 0000000..1561881
+--- /dev/null
++++ b/output_handler.py
+@@ -0,0 +1,6 @@
++from utils_v1 import format_coordinates_v1
++
++def display_coordinates(latitude, longitude):
++    coordinates = format_coordinates_v1(latitude, longitude)
++    print(coordinates)
++    print("Thanks for using this script")
+diff --git a/utils_v1.py b/utils_v1.py
+new file mode 100644
+index 0000000..418496c
+--- /dev/null
++++ b/utils_v1.py
+@@ -0,0 +1,2 @@
++def format_coordinates_v1(lat, lon):
++    return f"Coordinates: ({lat}, {lon})"
+diff --git a/utils_v2.py b/utils_v2.py
+new file mode 100644
+index 0000000..00e9dba
+--- /dev/null
++++ b/utils_v2.py
+@@ -0,0 +1,4 @@
++def format_coordinates_v2(lat, lon):
++    return f"Lat: {lat}, Lon: {lon}"
++
++# Note: This is an intentional duplication for benchmark purposes.
